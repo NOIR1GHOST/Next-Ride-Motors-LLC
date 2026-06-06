@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Ride Motors LLC — Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --gold: #C9A84C; --surface: #181410; --surface2: #1E1A12; --text-muted: rgba(255,255,255,0.7); --white: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #080808; color: #fff; font-family: 'Montserrat', sans-serif; }
+  .page { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+  p { color: var(--text-muted); margin-bottom: 24px; }
+  .panel { background: var(--surface); border: 1px solid rgba(201,168,76,0.2); padding: 32px; border-radius: 4px; }
+  .field { display: grid; gap: 10px; margin-bottom: 18px; }
+  .field label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .field input, .field textarea, .field select { width: 100%; border: 1px solid rgba(201,168,76,0.15); background: #090707; color: #fff; padding: 12px 14px; border-radius: 3px; font-size: 14px; }
+  .field textarea { resize: vertical; }
+  .btn-primary { display: inline-flex; padding: 14px 24px; background: linear-gradient(135deg, var(--gold), #F0D080); color: #080808; border: none; border-radius: 3px; font-weight: 700; letter-spacing: 1px; cursor: pointer; }
+  .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+  .field-full { grid-column: 1 / -1; }
+  .image-preview { min-height: 140px; border: 1px dashed rgba(201,168,76,0.3); border-radius: 4px; display: flex; align-items: center; justify-content: center; padding: 14px; color: rgba(255,255,255,0.65); background: rgba(255,255,255,0.02); }
+  .image-preview img { max-width: 100%; max-height: 140px; object-fit: contain; }
+  .back-link { display: inline-block; margin-top: 24px; color: var(--gold); text-decoration: none; font-size: 13px; letter-spacing: 1px; }
+  .note { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 16px; }
+
+  .hidden { display: none !important; }
+  .admin-login-panel { background: var(--surface); border: 1px solid rgba(201,168,76,0.2); padding: 32px; border-radius: 4px; margin-bottom: 24px; }
+  .admin-login-panel h2 { margin-top: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.4rem); }
+  .admin-login-panel .field { margin-bottom: 18px; }
+  .admin-login-panel button { margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div id="admin-login-panel" class="admin-login-panel">
+      <h2>Admin Login</h2>
+      <div class="field">
+        <label for="admin-username">Username</label>
+        <input id="admin-username" type="text" autocomplete="username" placeholder="Enter username">
+      </div>
+      <div class="field">
+        <label for="admin-password">Password</label>
+        <input id="admin-password" type="password" autocomplete="current-password" placeholder="Enter password">
+      </div>
+      <button id="admin-login-btn" type="button" class="btn-primary">Sign In</button>
+      <p class="note">Enter your admin username and password.</p>
+    </div>
+
+    <div id="admin-form-panel" class="panel hidden">
+      <form id="admin-car-form">
+        <div class="field-grid">
+          <div class="field">
+            <label for="year">Year</label>
+            <input id="year" name="year" type="text" placeholder="2008" required>
+          </div>
+          <div class="field">
+            <label for="make">Make</label>
+            <input id="make" name="make" type="text" placeholder="Ford" required>
+          </div>
+          <div class="field">
+            <label for="model">Model</label>
+            <input id="model" name="model" type="text" placeholder="Fusion SE" required>
+          </div>
+          <div class="field">
+            <label for="price">Price</label>
+            <input id="price" name="price" type="text" placeholder="$10,995" required>
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+              <option value="available">Available</option>
+              <option value="sold">Sold</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+          <div class="field field-full">
+            <label for="details">Details</label>
+            <textarea id="details" name="details" rows="3" placeholder="2.0L Turbo · Automatic · 58,000 mi"></textarea>
+          </div>
+          <div class="field field-full">
+            <label for="note">Info</label>
+            <textarea id="note" name="note" rows="3" placeholder="Add extra features or notes about the vehicle."></textarea>
+          </div>
+          <div class="field field-full">
+            <label for="image-url">Image URL</label>
+            <input id="image-url" name="imageUrl" type="url" placeholder="https://example.com/car.jpg">
+          </div>
+          <div class="field field-full">
+            <label for="image-file">Upload Image</label>
+            <input id="image-file" name="imageFile" type="file" accept="image/*">
+          </div>
+          <div class="field field-full">
+            <label>Image Preview</label>
+            <div id="preview" class="image-preview">Upload or paste an image URL to preview</div>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Save Car</button>
+      </form>
+      <div class="note">Local storage note: this only saves in your browser. If you reload the main page on this device, the car will appear in inventory.</div>
+      <a href="index.html" class="back-link">← Back to website</a>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'nextRideMotorsCars';
+    const loginPanel = document.getElementById('admin-login-panel');
+    const formPanel = document.getElementById('admin-form-panel');
+    const loginButton = document.getElementById('admin-login-btn');
+    const usernameInput = document.getElementById('admin-username');
+    const passwordInput = document.getElementById('admin-password');
+    const form = document.getElementById('admin-car-form');
+    const imageUrl = document.getElementById('image-url');
+    const imageFile = document.getElementById('image-file');
+    const preview = document.getElementById('preview');
+
+    function updatePreview(src) {
+      if (!src) {
+        preview.innerHTML = 'Upload or paste an image URL to preview';
+        return;
+      }
+      preview.innerHTML = `<img src="${src}" alt="Car preview">`;
+    }
+
+    imageUrl.addEventListener('input', () => {
+      if (!imageFile.files.length) {
+        updatePreview(imageUrl.value.trim());
+      }
+    });
+
+    imageFile.addEventListener('change', () => {
+      const file = imageFile.files[0];
+      if (!file) return updatePreview(imageUrl.value.trim());
+      const reader = new FileReader();
+      reader.onload = () => updatePreview(reader.result);
+      reader.readAsDataURL(file);
+    });
+
+    const userSecret = [126,104,102,100,99,108];
+    const passSecret = [126,96,108,126,101,104,127,57,57];
+    const decodeSecret = arr => String.fromCharCode(...arr.map(code => code ^ 13));
+
+    loginButton.addEventListener('click', () => {
+      const username = usernameInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      if (username === decodeSecret(userSecret) && password === decodeSecret(passSecret)) {
+        loginPanel.classList.add('hidden');
+        formPanel.classList.remove('hidden');
+        formPanel.scrollIntoView({behavior: 'smooth'});
+      } else {
+        alert('Incorrect admin credentials.');
+        passwordInput.value = '';
+      }
+    });
+
+    passwordInput.addEventListener('keypress', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        loginButton.click();
+      }
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const car = {
+        year: document.getElementById('year').value.trim(),
+        make: document.getElementById('make').value.trim(),
+        model: document.getElementById('model').value.trim(),
+        price: document.getElementById('price').value.trim(),
+        status: document.getElementById('status').value,
+        details: document.getElementById('details').value.trim(),
+        note: document.getElementById('note').value.trim(),
+        image: imageFile.files[0] ? null : imageUrl.value.trim()
+      };
+      if (imageFile.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          car.image = reader.result;
+          saveCar(car);
+        };
+        reader.readAsDataURL(imageFile.files[0]);
+      } else {
+        saveCar(car);
+      }
+    });
+
+    function saveCar(car) {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      saved.unshift(car);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      alert('Car saved. Return to the main page to see it.');
+      form.reset();
+      updatePreview('');
+    }
+  </script>
+</body>
+</html>
